@@ -77,6 +77,7 @@ controller.focusedIndex;
 | `loadMargin` | `double` | `400` | How far outside the visible part photos are built. |
 | `maxBloomRadius` | `double` | `150` | Largest reach of the bloom. |
 | `maxBloomHeight` | `double` | `100` | Largest height of the photo in focus. |
+| `bloomSpread` | `double` | `0.5` | How far the neighbours fly apart, from `0` (stay in place) to `1` (widest). |
 | `restDuration` | `Duration` | `2500 ms` | How long the strip waits after a touch. |
 | `semanticLabel` | `String?` | `null` | Accessible name of the strip. |
 

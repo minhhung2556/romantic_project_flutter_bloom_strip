@@ -44,6 +44,8 @@ class BloomTarget {
 /// the photo, and [isFocus] marks the photo that is the focus. [radius] is the
 /// reach of the bloom, [peak] the scale of the focus photo, [reachY] how far a
 /// photo may move up or down, and [count] the number of photos of the strip.
+/// [spreadFactor] scales how far the photos fly apart: 0 keeps them in place
+/// and 1 is the widest spread.
 BloomTarget bloomTarget({
   required int index,
   required int count,
@@ -52,6 +54,7 @@ BloomTarget bloomTarget({
   required double radius,
   required double peak,
   required double reachY,
+  double spreadFactor = 1,
 }) {
   final i = positiveMod(index, count);
   final ry =
@@ -61,7 +64,9 @@ BloomTarget bloomTarget({
   final u = math.min(1.0, distance.abs() / radius);
   final weight = (1 - u * u) * (1 - u * u);
   // The focus photo stays on the strip at full size; its neighbours fly out.
-  final spread = isFocus ? 0.0 : math.sin(math.pi * math.min(1.0, u * 1.15));
+  final spread = isFocus
+      ? 0.0
+      : math.sin(math.pi * math.min(1.0, u * 1.15)) * spreadFactor;
   return BloomTarget(
     scale: 1 + (peak * (isFocus ? 1 : rs) - 1) * weight,
     dx: rx * radius * 0.35 * spread + distance.sign * radius * 0.25 * spread,

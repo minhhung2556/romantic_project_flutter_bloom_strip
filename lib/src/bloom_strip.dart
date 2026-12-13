@@ -39,11 +39,13 @@ class BloomStrip extends StatefulWidget {
     this.loadMargin = 400,
     this.maxBloomRadius = 150,
     this.maxBloomHeight = 100,
+    this.bloomSpread = 0.5,
     this.restDuration = const Duration(milliseconds: 2500),
     this.semanticLabel,
   }) : assert(itemCount >= 0),
        assert(pitch > 0),
-       assert(speed >= 0);
+       assert(speed >= 0),
+       assert(bloomSpread >= 0);
 
   /// Creates a strip from a list of [images].
   BloomStrip.images({
@@ -61,6 +63,7 @@ class BloomStrip extends StatefulWidget {
     double loadMargin = 400,
     double maxBloomRadius = 150,
     double maxBloomHeight = 100,
+    double bloomSpread = 0.5,
     Duration restDuration = const Duration(milliseconds: 2500),
     String? semanticLabel,
   }) : this(
@@ -84,6 +87,7 @@ class BloomStrip extends StatefulWidget {
          loadMargin: loadMargin,
          maxBloomRadius: maxBloomRadius,
          maxBloomHeight: maxBloomHeight,
+         bloomSpread: bloomSpread,
          restDuration: restDuration,
          semanticLabel: semanticLabel,
        );
@@ -134,6 +138,10 @@ class BloomStrip extends StatefulWidget {
   /// Largest height of the photo in focus, in logical pixels. A short strip
   /// uses less.
   final double maxBloomHeight;
+
+  /// How far the neighbours of the focused photo fly apart, from 0 (they stay
+  /// in place) to 1 (the widest spread).
+  final double bloomSpread;
 
   /// How long the strip waits after a touch before it runs again.
   final Duration restDuration;
@@ -283,6 +291,7 @@ class _BloomStripState extends State<BloomStrip>
         radius: radius,
         peak: peak,
         reachY: reachY,
+        spreadFactor: widget.bloomSpread,
       );
     }
     if (focusK != _focusK) {

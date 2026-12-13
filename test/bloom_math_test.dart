@@ -51,6 +51,27 @@ void main() {
       },
     );
 
+    test('spreadFactor scales how far the neighbours move', () {
+      BloomTarget at(double factor) => bloomTarget(
+        index: 3,
+        count: 10,
+        distance: 60,
+        isFocus: false,
+        radius: 190,
+        peak: 10,
+        reachY: 60,
+        spreadFactor: factor,
+      );
+      final full = at(1);
+      final half = at(0.5);
+      final none = at(0);
+      expect(half.dx, closeTo(full.dx * 0.5, 1e-9));
+      expect(half.dy, closeTo(full.dy * 0.5, 1e-9));
+      expect(none.dx, 0);
+      expect(none.dy, 0);
+      expect(none.scale, full.scale);
+    });
+
     test('a photo outside the reach does not bloom', () {
       final far = target(190);
       expect(far.scale, 1);
