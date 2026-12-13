@@ -1,0 +1,26 @@
+name: flutter_bloom_strip
+description: An endless, self-scrolling strip of tiny photos. The photos near the pointer bloom into a loose cluster of large photos, with the largest one in the middle.
+version: 1.0.0
+homepage: https://romanticdeveloper.com
+repository: https://github.com/minhhung2556/romantic_project_flutter_bloom_strip.git
+
+topics:
+  - animation
+  - gallery
+  - image
+  - timeline
+  - carousel
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_motion_gate: ^1.0.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
