@@ -34,7 +34,7 @@ The strip fills the space it is given, so give it a height, for example with `Si
 
 **Size the images for the bloom**
 
-A photo is laid out at `itemSize` (24 x 16) and grows to about ten times that size, so decode it larger than it first appears.
+A photo is laid out at `itemSize` (24 x 16) and grows to about six times that size, so decode it larger than it first appears.
 
 ```dart
 BloomStrip(
@@ -75,8 +75,8 @@ controller.focusedIndex;
 | `pitch` | `double` | `28` | Distance between the centres of two photos. |
 | `speed` | `double` | `32` | Speed in logical pixels per second. |
 | `loadMargin` | `double` | `400` | How far outside the visible part photos are built. |
-| `maxBloomRadius` | `double` | `190` | Largest reach of the bloom. |
-| `maxBloomHeight` | `double` | `190` | Largest height of the photo in focus. |
+| `maxBloomRadius` | `double` | `150` | Largest reach of the bloom. |
+| `maxBloomHeight` | `double` | `100` | Largest height of the photo in focus. |
 | `restDuration` | `Duration` | `2500 ms` | How long the strip waits after a touch. |
 | `semanticLabel` | `String?` | `null` | Accessible name of the strip. |
 
